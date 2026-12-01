@@ -199,7 +199,9 @@
       .footer-row { display: block; }
       .disclaimer { text-align: left; margin-top: 8px; }
     }
-  </style>
+  
+.implementation{background:#edf5ed;scroll-margin-top:85px}.phases{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.phase{position:relative;background:white;border:1px solid #dce8df;border-radius:24px;padding:24px;animation:appear .8s both;animation-delay:calc(var(--i)*.65s)}.phase:not(:last-child):after{content:'→';position:absolute;right:-17px;top:42px;color:#176b50;font-size:24px;z-index:2}.phase strong{font-size:52px;line-height:1;color:#176b50;letter-spacing:-.06em}.phase h3{font-size:19px;line-height:1.2}.phase p{font-size:14px;color:#61736c}.phase-icon{float:right;font-size:27px}.pilot-new{display:grid;grid-template-columns:1fr 1fr;background:#104b3a;color:white;border-radius:26px;overflow:hidden;margin-top:26px}.pilot-new div{padding:32px}.pilot-new img{height:100%;min-height:240px}.pilot-new p{color:#d5e7dd}.expected{margin-top:24px;background:white;border-radius:22px;padding:26px}.expected-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.expected-grid div{background:#edf5ed;padding:18px;border-radius:15px}.expected small{display:block;margin-top:20px;color:#61736c}.replay{display:inline-block;margin-top:16px;color:#176b50;font-weight:700}.implementation:target .phase{animation-name:reveal}@supports(animation-timeline:view()){.phase{animation-timeline:view();animation-range:entry 0% entry 90%}}@keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}@keyframes reveal{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}@media(max-width:900px){.phases{grid-template-columns:repeat(2,1fr)}.phase:nth-child(2):after{display:none}}@media(max-width:620px){.phases,.pilot-new,.expected-grid{grid-template-columns:1fr}.phase:not(:last-child):after{display:block;content:'↓';top:auto;bottom:-22px;right:25px}}@media(prefers-reduced-motion:reduce){.phase{animation:none}}
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -212,7 +214,7 @@
         <a href="#proposta">A proposta</a>
         <a href="#eixos">Quatro eixos</a>
         <a href="#pratica">Na prática</a>
-        <a href="#parcerias">Parcerias</a>
+        <a href="#implementacao">Implementação</a><a href="#parcerias">Parcerias</a>
       </nav>
       <a class="nav-cta" href="#pratica">Conheça a solução <span>↗</span></a>
     </div>
@@ -346,7 +348,7 @@
       </div>
     </section>
 
-    <section class="partners" id="parcerias">
+    <section class="section implementation" id="implementacao"><div class="container"><div class="section-head"><span class="section-kicker">Plano de implementação · Proposta</span><h2>Da ideia à ação.</h2><p>Quatro fases para construir uma solução viável junto à comunidade.</p></div><div class="phases"><article class="phase" style="--i:0"><span class="phase-icon" aria-hidden="true">🤝</span><strong>01</strong><h3>Diagnóstico e alinhamento</h3><p>Validar as necessidades da comunidade junto à UBS ou associação de moradores.</p></article><article class="phase" style="--i:1"><span class="phase-icon" aria-hidden="true">📱</span><strong>02</strong><h3>Desenvolvimento</h3><p>Criar o protótipo digital e os materiais educativos.</p></article><article class="phase" style="--i:2"><span class="phase-icon" aria-hidden="true">🌳</span><strong>03</strong><h3>Evento-piloto</h3><p>Realizar o Sábado da Saúde na Praça.</p></article><article class="phase" style="--i:3"><span class="phase-icon" aria-hidden="true">📋</span><strong>04</strong><h3>Monitoramento e avaliação</h3><p>Acompanhar a participação, coletar opiniões e aprimorar o programa.</p></article></div><div class="pilot-new"><div><span class="section-kicker" style="color:#d5ed8c">Evento-piloto proposto</span><h2>Sábado da Saúde na Praça</h2><p>Um encontro comunitário com oficinas culinárias, orientações educativas e atividades físicas acessíveis.</p></div><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Imagem ilustrativa de pessoas reunidas ao ar livre"></div><div class="expected"><h2>Resultados esperados</h2><div class="expected-grid"><div><b>Mais informação</b><p>Ampliar o acesso a orientações confiáveis.</p></div><div><b>Mais participação</b><p>Incentivar hábitos saudáveis e atividades comunitárias.</p></div><div><b>Melhoria contínua</b><p>Avaliar opiniões e ajustar as próximas ações.</p></div></div><small>Os resultados são objetivos esperados, ainda não medidos. A avaliação será realizada após a implementação.</small></div></div></section><section class="partners" id="parcerias">
       <div class="container">
         <div class="section-head">
           <span class="section-kicker">Construção coletiva</span>
