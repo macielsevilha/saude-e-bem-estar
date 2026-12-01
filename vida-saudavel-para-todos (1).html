@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Programa Vida Saudável para Todos: educação em saúde, alimentação acessível, inclusão digital e atividade física para a comunidade.">
+  <title>Vida Saudável para Todos | Uma comunidade mais saudável</title>
+  <style>
+    :root {
+      --green: #176b50;
+      --green-dark: #104b3a;
+      --mint: #e8f5ed;
+      --lime: #d5ed8c;
+      --cream: #fbfaf5;
+      --ink: #18332b;
+      --muted: #61736c;
+      --orange: #e99a53;
+      --white: #fff;
+      --shadow: 0 18px 50px rgba(20, 66, 49, .10);
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; object-fit: cover; }
+    .container { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(251,250,245,.92); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(23,107,80,.10);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 850; letter-spacing: -.04em; }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center;
+      color: var(--green-dark); background: var(--lime); font-size: 22px;
+    }
+    .brand span:last-child { font-size: 17px; line-height: 1.05; }
+    .brand small { display: block; color: var(--muted); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; margin-top: 5px; }
+    .nav-links { display: flex; align-items: center; gap: 27px; color: #466057; font-size: 13px; font-weight: 700; }
+    .nav-links a:hover { color: var(--green); }
+    .nav-cta, .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      background: var(--green); color: white; border-radius: 999px; padding: 13px 20px;
+      font-size: 13px; font-weight: 800; transition: .2s ease;
+    }
+    .nav-cta:hover, .button:hover { background: var(--green-dark); transform: translateY(-2px); }
+    .hero { padding: 72px 0 66px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 54px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; color: var(--green);
+      background: var(--mint); border: 1px solid #d4e9dc; padding: 8px 13px;
+      border-radius: 999px; font-size: 11px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase;
+    }
+    h1 { font-size: clamp(42px, 5.7vw, 70px); line-height: .99; letter-spacing: -.065em; margin: 22px 0; max-width: 650px; }
+    h1 em { color: var(--green); font-style: normal; }
+    .hero-copy { color: var(--muted); font-size: 17px; max-width: 560px; }
+    .hero-actions { display: flex; align-items: center; gap: 15px; margin-top: 30px; flex-wrap: wrap; }
+    .text-link { color: var(--green); font-size: 13px; font-weight: 800; padding: 12px 4px; }
+    .hero-note { display: flex; gap: 12px; align-items: center; margin-top: 34px; color: var(--muted); font-size: 12px; }
+    .avatars { display: flex; }
+    .avatars span { width: 30px; height: 30px; border: 2px solid var(--cream); border-radius: 50%; margin-left: -7px; display: grid; place-items: center; background: #d6e9d9; font-size: 14px; }
+    .avatars span:first-child { margin-left: 0; }
+    .hero-visual { position: relative; min-height: 470px; }
+    .hero-photo { position: absolute; inset: 8px 24px 24px 30px; border-radius: 34px; overflow: hidden; box-shadow: var(--shadow); }
+    .hero-photo img { height: 100%; }
+    .hero-photo:after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(9,48,34,.58)); }
+    .photo-label { position: absolute; z-index: 1; bottom: 48px; left: 54px; color: white; max-width: 270px; }
+    .photo-label strong { display: block; font-size: 23px; line-height: 1.1; letter-spacing: -.04em; }
+    .photo-label span { font-size: 12px; opacity: .9; }
+    .float-card {
+      position: absolute; z-index: 2; background: white; border-radius: 20px; padding: 16px 18px;
+      box-shadow: var(--shadow); border: 1px solid rgba(23,107,80,.08);
+    }
+    .float-card.one { top: 28px; right: 0; width: 176px; }
+    .float-card.two { bottom: 0; left: 0; width: 205px; }
+    .float-card b { display: block; font-size: 13px; }
+    .float-card small { color: var(--muted); font-size: 11px; }
+    .float-icon { font-size: 23px; margin-bottom: 5px; }
+    .section { padding: 86px 0; }
+    .section-head { max-width: 650px; margin-bottom: 34px; }
+    .section-kicker { color: var(--green); text-transform: uppercase; letter-spacing: .13em; font-size: 11px; font-weight: 900; }
+    h2 { font-size: clamp(30px, 4vw, 46px); letter-spacing: -.055em; line-height: 1.05; margin: 12px 0; }
+    .section-head p { color: var(--muted); margin: 0; font-size: 15px; }
+    .axes { background: #f0f6ef; }
+    .axis-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .axis-card {
+      background: white; border: 1px solid #e2ece3; border-radius: var(--radius); padding: 23px;
+      min-height: 255px; transition: .2s ease;
+    }
+    .axis-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .axis-icon { width: 52px; height: 52px; border-radius: 17px; display: grid; place-items: center; font-size: 25px; background: var(--mint); }
+    .axis-card:nth-child(2) .axis-icon { background: #fff0df; }
+    .axis-card:nth-child(3) .axis-icon { background: #e9e8fb; }
+    .axis-card:nth-child(4) .axis-icon { background: #f8e9eb; }
+    .axis-card h3 { font-size: 18px; line-height: 1.15; letter-spacing: -.035em; margin: 19px 0 9px; }
+    .axis-card p { color: var(--muted); font-size: 13px; margin: 0; }
+    .axis-number { display: block; color: #9aada4; font-size: 11px; font-weight: 900; margin-top: 20px; letter-spacing: .12em; }
+    .how-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 54px; align-items: start; }
+    .how-intro { position: sticky; top: 110px; }
+    .how-intro p { color: var(--muted); font-size: 15px; }
+    .mini-stat { display: flex; gap: 12px; align-items: center; margin-top: 28px; padding: 17px; border-radius: 18px; background: var(--mint); }
+    .mini-stat strong { font-size: 25px; color: var(--green); }
+    .mini-stat span { font-size: 12px; color: #4f6b5f; line-height: 1.35; }
+    .steps { display: grid; gap: 15px; }
+    .step {
+      display: grid; grid-template-columns: 118px 1fr; gap: 19px; align-items: center;
+      background: white; border: 1px solid #e9eee8; padding: 12px; border-radius: 22px;
+    }
+    .step img { height: 118px; border-radius: 15px; }
+    .step-content { padding: 8px 12px 8px 0; }
+    .step-tag { color: var(--green); font-size: 10px; text-transform: uppercase; letter-spacing: .12em; font-weight: 900; }
+    .step h3 { margin: 5px 0; font-size: 18px; letter-spacing: -.035em; }
+    .step p { margin: 0; color: var(--muted); font-size: 12px; }
+    .platform { background: var(--green-dark); color: white; overflow: hidden; }
+    .platform-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 65px; }
+    .platform .section-kicker { color: var(--lime); }
+    .platform h2 { max-width: 520px; }
+    .platform p { color: #c3d6cd; font-size: 15px; }
+    .platform-points { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 27px; }
+    .platform-points div { border-top: 1px solid rgba(255,255,255,.2); padding-top: 12px; font-size: 12px; color: #d8e6df; }
+    .platform-points b { display: block; color: white; font-size: 14px; margin-bottom: 3px; }
+    .phone-wrap { display: flex; justify-content: center; }
+    .phone {
+      width: 280px; background: #f8fbf6; color: var(--ink); padding: 13px; border-radius: 34px;
+      border: 7px solid #d8e3dc; box-shadow: 0 30px 70px rgba(0,0,0,.22); transform: rotate(3deg);
+    }
+    .phone-top { display: flex; justify-content: space-between; align-items: center; padding: 8px 7px 14px; font-size: 10px; font-weight: 800; }
+    .phone-banner { background: #dff0df; border-radius: 18px; padding: 16px; }
+    .phone-banner small { color: var(--green); font-weight: 800; }
+    .phone-banner b { display: block; font-size: 20px; line-height: 1.1; margin: 5px 0; }
+    .phone-banner span { color: var(--muted); font-size: 10px; }
+    .phone-row { display: flex; gap: 8px; margin-top: 10px; }
+    .phone-tile { flex: 1; background: white; border-radius: 13px; padding: 11px 8px; font-size: 10px; box-shadow: 0 4px 12px rgba(0,0,0,.04); }
+    .phone-tile b { display: block; font-size: 18px; margin-bottom: 3px; }
+    .phone-list { background: white; margin-top: 10px; padding: 13px; border-radius: 14px; font-size: 10px; }
+    .phone-list strong { display: block; font-size: 12px; margin-bottom: 8px; }
+    .phone-list span { display: block; padding: 6px 0; border-top: 1px solid #edf1ed; color: var(--muted); }
+    .partners { padding: 75px 0; }
+    .partner-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 28px; }
+    .partner {
+      border: 1px solid #e6ece5; background: white; border-radius: 18px; padding: 20px 16px;
+      display: flex; gap: 12px; align-items: center; font-size: 12px; font-weight: 800;
+    }
+    .partner span { font-size: 23px; }
+    .closing { padding: 0 0 82px; }
+    .closing-box {
+      background: var(--lime); border-radius: 30px; padding: 45px 50px; display: flex;
+      align-items: center; justify-content: space-between; gap: 30px;
+    }
+    .closing-box h2 { max-width: 600px; margin: 0; font-size: clamp(27px, 3.5vw, 39px); }
+    .closing-box p { margin: 10px 0 0; color: #526d4b; font-size: 13px; }
+    .closing-box .button { background: var(--green-dark); white-space: nowrap; }
+    footer { background: #103d31; color: #d9e7df; padding: 30px 0; font-size: 11px; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    footer strong { color: white; font-size: 13px; }
+    .disclaimer { color: #a9c4b7; text-align: right; }
+    @media (max-width: 900px) {
+      .nav-links { gap: 14px; }
+      .hero-grid, .how-grid, .platform-grid { grid-template-columns: 1fr; }
+      .hero-visual { max-width: 620px; width: 100%; margin: 0 auto; }
+      .axis-grid { grid-template-columns: repeat(2, 1fr); }
+      .how-intro { position: static; }
+      .platform-grid { gap: 40px; }
+      .partner-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(100% - 28px, 1160px); }
+      .nav { min-height: 66px; }
+      .nav-links { display: none; }
+      .nav-cta { padding: 11px 15px; font-size: 11px; }
+      .hero { padding: 48px 0 45px; }
+      .hero-grid { gap: 28px; }
+      .hero-visual { min-height: 360px; }
+      .hero-photo { inset: 8px 10px 20px 15px; }
+      .photo-label { left: 32px; bottom: 38px; }
+      .float-card.one { right: -2px; width: 145px; }
+      .float-card.two { width: 175px; }
+      .section { padding: 62px 0; }
+      .axis-grid { gap: 10px; }
+      .axis-card { padding: 17px; min-height: 245px; }
+      .axis-card h3 { font-size: 16px; }
+      .step { grid-template-columns: 90px 1fr; gap: 12px; }
+      .step img { height: 100px; }
+      .step h3 { font-size: 15px; }
+      .step p { font-size: 11px; }
+      .platform-points { grid-template-columns: 1fr; }
+      .partner-strip { grid-template-columns: 1fr 1fr; }
+      .partner { padding: 14px 10px; font-size: 10px; }
+      .closing-box { padding: 30px 24px; display: block; }
+      .closing-box .button { margin-top: 22px; }
+      .footer-row { display: block; }
+      .disclaimer { text-align: left; margin-top: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="Vida Saudável para Todos - início">
+        <span class="brand-mark">✳</span>
+        <span>vida saudável<small>para todos</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#proposta">A proposta</a>
+        <a href="#eixos">Quatro eixos</a>
+        <a href="#pratica">Na prática</a>
+        <a href="#parcerias">Parcerias</a>
+      </nav>
+      <a class="nav-cta" href="#pratica">Conheça a solução <span>↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">✦ Saúde, conhecimento e inclusão</span>
+          <h1>Uma vida mais saudável começa <em>perto de casa.</em></h1>
+          <p class="hero-copy">O Programa Vida Saudável para Todos aproxima informação confiável, alimentação acessível e movimento da rotina das pessoas — respeitando a realidade de cada comunidade.</p>
+          <div class="hero-actions">
+            <a class="button" href="#eixos">Conheça os 4 eixos <span>→</span></a>
+            <a class="text-link" href="#pratica">Como funciona na prática</a>
+          </div>
+          <div class="hero-note">
+            <div class="avatars"><span>🥬</span><span>🤝</span><span>🚶</span></div>
+            <span>Uma proposta construída com participação comunitária.</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-photo">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1100&q=85" alt="Mesa com alimentos frescos e variados">
+          </div>
+          <div class="photo-label"><strong>Pequenas escolhas. Grandes mudanças.</strong><span>Informação e oportunidades para todos.</span></div>
+          <div class="float-card one"><div class="float-icon">🌱</div><b>Mais saúde no dia a dia</b><small>Hábitos possíveis e sustentáveis</small></div>
+          <div class="float-card two"><div class="float-icon">💚</div><b>Comunidade em movimento</b><small>Inclusão, acolhimento e parceria</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section axes" id="proposta">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">A nossa proposta</span>
+          <h2>Saúde não deve ser um privilégio.</h2>
+          <p>A iniciativa busca promover educação em saúde, facilitar o acesso a orientações confiáveis sobre nutrição e incentivar atividades físicas acessíveis. Para isso, reúne quatro frentes que trabalham em conjunto.</p>
+        </div>
+        <div class="axis-grid" id="eixos">
+          <article class="axis-card">
+            <div class="axis-icon">📱</div>
+            <h3>Tecnologia e inclusão digital</h3>
+            <p>Plataforma simples com dicas, receitas econômicas, conteúdos educativos e informações úteis para a comunidade.</p>
+            <span class="axis-number">EIXO 01</span>
+          </article>
+          <article class="axis-card">
+            <div class="axis-icon">📚</div>
+            <h3>Educação e conscientização</h3>
+            <p>Ações que ajudam a reconhecer informações confiáveis, entender a alimentação e fazer escolhas conscientes.</p>
+            <span class="axis-number">EIXO 02</span>
+          </article>
+          <article class="axis-card">
+            <div class="axis-icon">🤝</div>
+            <h3>Gestão, custos e parcerias</h3>
+            <p>Organização das atividades, uso responsável dos recursos e colaboração com serviços e iniciativas locais.</p>
+            <span class="axis-number">EIXO 03</span>
+          </article>
+          <article class="axis-card">
+            <div class="axis-icon">♿</div>
+            <h3>Acessibilidade e atividade física</h3>
+            <p>Práticas inclusivas, gratuitas ou de baixo custo, em espaços comunitários e adequadas a diferentes condições.</p>
+            <span class="axis-number">EIXO 04</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pratica">
+      <div class="container how-grid">
+        <div class="how-intro">
+          <span class="section-kicker">Cena 10 · Na prática</span>
+          <h2>Como a solução chega até as pessoas?</h2>
+          <p>O programa combina recursos digitais com atividades presenciais. Assim, quem tem acesso à internet pode consultar os conteúdos pelo celular, enquanto oficinas e encontros levam as ações diretamente aos espaços da comunidade.</p>
+          <div class="mini-stat"><strong>4</strong><span>eixos conectados em ações simples, locais e possíveis de colocar em prática.</span></div>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <img src="https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=500&q=80" alt="Pessoa usando um celular">
+            <div class="step-content"><span class="step-tag">01 · Tecnologia</span><h3>Uma plataforma fácil de usar</h3><p>O aplicativo reúne orientações, calendário de atividades, receitas e materiais de saúde em linguagem simples.</p></div>
+          </article>
+          <article class="step">
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=500&q=80" alt="Refeição saudável com ingredientes variados">
+            <div class="step-content"><span class="step-tag">02 · Alimentação</span><h3>Receitas econômicas e regionais</h3><p>Sugestões que valorizam alimentos da região, ingredientes da estação e preparações acessíveis.</p></div>
+          </article>
+          <article class="step">
+            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=500&q=80" alt="Alimentos naturais organizados sobre uma mesa">
+            <div class="step-content"><span class="step-tag">03 · Informação</span><h3>Campanha “Mito ou Verdade?”</h3><p>Publicações e rodas de conversa para esclarecer dúvidas e combater informações falsas sobre alimentação e saúde.</p></div>
+          </article>
+          <article class="step">
+            <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=500&q=80" alt="Pessoa preparando alimentos em uma cozinha">
+            <div class="step-content"><span class="step-tag">04 · Aprendizado</span><h3>Oficinas culinárias</h3><p>Encontros práticos para ensinar preparações nutritivas, aproveitar melhor os alimentos e evitar desperdícios.</p></div>
+          </article>
+          <article class="step">
+            <img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=500&q=80" alt="Pessoa caminhando ao ar livre">
+            <div class="step-content"><span class="step-tag">05 · Movimento</span><h3>Caminhadas e atividades na praça</h3><p>Grupos comunitários com atividades adaptáveis, incentivo à participação e atenção à acessibilidade.</p></div>
+          </article>
+          <article class="step">
+            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=500&q=80" alt="Grupo de pessoas reunidas em atividade comunitária">
+            <div class="step-content"><span class="step-tag">06 · Comunidade</span><h3>Parcerias que fortalecem a iniciativa</h3><p>Comerciantes, lideranças e organizações locais podem apoiar a divulgação, os espaços e as ações do programa.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section platform">
+      <div class="container platform-grid">
+        <div>
+          <span class="section-kicker">Tecnologia a serviço das pessoas</span>
+          <h2>Informação útil, na palma da mão.</h2>
+          <p>A plataforma digital é uma das ferramentas do programa. Ela não substitui o atendimento profissional: ajuda a encontrar conteúdos educativos, acompanhar as ações e descobrir atividades próximas.</p>
+          <div class="platform-points">
+            <div><b>Conteúdo confiável</b>Orientações educativas em linguagem acessível.</div>
+            <div><b>Receitas possíveis</b>Ideias com alimentos comuns e regionais.</div>
+            <div><b>Agenda comunitária</b>Oficinas, caminhadas e encontros.</div>
+            <div><b>Acesso inclusivo</b>Interface simples e fácil de navegar.</div>
+          </div>
+        </div>
+        <div class="phone-wrap" aria-label="Exemplo visual de uma plataforma digital">
+          <div class="phone">
+            <div class="phone-top"><span>9:41</span><span>● ● ●</span></div>
+            <div class="phone-banner"><small>OLÁ! 👋</small><b>Cuide de você, um passo de cada vez.</b><span>Descubra conteúdos e atividades da sua comunidade.</span></div>
+            <div class="phone-row">
+              <div class="phone-tile"><b>🥗</b>Alimentação</div>
+              <div class="phone-tile"><b>🚶</b>Atividades</div>
+              <div class="phone-tile"><b>💡</b>Dicas</div>
+            </div>
+            <div class="phone-list"><strong>Próximas atividades</strong><span>📍 Caminhada na praça · Sábado</span><span>🍲 Oficina de receitas · Quarta</span><span>💬 Roda de conversa · Sexta</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="partners" id="parcerias">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Construção coletiva</span>
+          <h2>Ninguém faz saúde sozinho.</h2>
+          <p>O programa prevê articulação com instituições e grupos locais. Cada parceiro pode contribuir de acordo com sua estrutura e disponibilidade.</p>
+        </div>
+        <div class="partner-strip">
+          <div class="partner"><span>🏥</span>Unidades Básicas de Saúde</div>
+          <div class="partner"><span>🏘️</span>Organizações comunitárias</div>
+          <div class="partner"><span>🛒</span>Comerciantes locais</div>
+          <div class="partner"><span>🏫</span>Escolas e espaços públicos</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="container">
+        <div class="closing-box">
+          <div><h2>Uma comunidade informada tem mais caminhos para viver bem.</h2><p>Vida Saudável para Todos · Educação, inclusão e cuidado compartilhado.</p></div>
+          <a class="button" href="#inicio">Voltar ao início ↑</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div><strong>✳ Vida Saudável para Todos</strong><br>Uma proposta de promoção da saúde e inclusão comunitária.</div>
+      <div class="disclaimer">Projeto educativo. As ações e parcerias dependem de planejamento e articulação local.</div>
+    </div>
+  </footer>
+</body>
+</html>
